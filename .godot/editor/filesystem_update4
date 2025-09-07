@@ -1,0 +1,4 @@
+res://scenes/player.tscn
+res://scripts/player.gd
+res://world.tscn
+res://scenes/main.tscn

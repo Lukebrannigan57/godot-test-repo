@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyqcnj2ksk7ln"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8mdrg"]
+size = Vector2(50, 50)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jotil"]
+
+[node name="World" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000498056, -0.399412, 0.248909)
+
+[node name="WorldEnvironment" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0175767, -0.0858421, 0.0630388)
+mesh = SubResource("PlaneMesh_8mdrg")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+
+[node name="CapsuleBody" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.033574, 1.07107, -0.0258975)
+shape = SubResource("CapsuleShape3D_jotil")
+debug_color = Color(0.305882, 0.509804, 0.956863, 1)
+
+[node name="CameraPivot" type="Node3D" parent="Player"]
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.336, 1.5, 0.353)
